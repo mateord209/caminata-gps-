@@ -1,0 +1,24 @@
+{
+  "name": "sendero-app",
+  "version": "1.0.0",
+  "description": "App de recordatorio para pararse a caminar, con seguimiento GPS/pasos y auth Firebase",
+  "scripts": {
+    "start": "npx serve www -p 8080",
+    "cap:sync": "npx cap sync",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/haptics": "^6.0.1",
+    "@capacitor/geolocation": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "serve": "^14.2.3"
+  }
+}

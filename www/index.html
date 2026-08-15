@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12241B">
+<title>Sendero — recordatorio y caminata</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg class="contour-bg" viewBox="0 0 500 900" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#33513F" stroke-width="1.5">
+    <path d="M-50,60 C 80,10 180,110 260,60 S 420,10 550,70"/>
+    <path d="M-50,110 C 90,60 190,160 270,110 S 430,60 550,120"/>
+    <path d="M-50,160 C 100,110 200,210 280,160 S 440,110 550,170"/>
+    <path d="M-50,210 C 110,160 210,260 290,210 S 450,160 550,220"/>
+    <path d="M-50,260 C 120,210 220,310 300,260 S 460,210 550,270"/>
+  </g>
+</svg>
+
+<div id="app">
+
+  <!-- ===================== PANTALLA 1: CONFIG FIREBASE ===================== -->
+  <section id="screen-config">
+    <div class="header-row">
+      <div class="blaze-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1B0D06" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg></div>
+      <p class="eyebrow" style="margin:0;">Configuración inicial</p>
+    </div>
+    <h1>Conecta tu proyecto de Firebase</h1>
+    <p>Pega aquí el objeto <code>firebaseConfig</code> completo que copiaste de la consola de Firebase. Solo lo haces una vez en este dispositivo.</p>
+    <div class="card">
+      <label for="cfg-input">Configuración de Firebase (JSON)</label>
+      <textarea id="cfg-input" placeholder='{
+  "apiKey": "...",
+  "authDomain": "...",
+  "projectId": "...",
+  "storageBucket": "...",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'></textarea>
+      <div class="error" id="cfg-error"></div>
+      <button class="btn-primary" id="cfg-save">Guardar y continuar</button>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA 2: AUTH ===================== -->
+  <section id="screen-auth" hidden>
+    <div class="header-row">
+      <div class="blaze-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1B0D06" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg></div>
+      <p class="eyebrow" style="margin:0;">Sendero</p>
+    </div>
+    <h1 id="auth-title">Inicia sesión</h1>
+    <p>Tu cuenta guarda tu historial de caminatas y tus recordatorios.</p>
+    <div class="card">
+      <label for="auth-email">Correo</label>
+      <input id="auth-email" type="email" placeholder="tucorreo@ejemplo.com">
+      <label for="auth-pass">Contraseña</label>
+      <input id="auth-pass" type="password" placeholder="Mínimo 6 caracteres">
+      <div class="error" id="auth-error"></div>
+      <button class="btn-primary" id="auth-submit">Entrar</button>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="link-btn" id="auth-toggle">¿No tienes cuenta? Regístrate</button>
+      </div>
+    </div>
+    <button class="link-btn" id="cfg-reset">Cambiar configuración de Firebase</button>
+  </section>
+
+  <!-- ===================== PANTALLA 3: DASHBOARD ===================== -->
+  <section id="screen-main" hidden>
+    <div class="topbar">
+      <div>
+        <p class="eyebrow" style="margin:0;">Sendero</p>
+        <span class="pill" id="status-pill">Detenido</span>
+      </div>
+      <button class="link-btn" id="logout-btn">Cerrar sesión</button>
+    </div>
+
+    <div class="banner" id="reminder-banner">
+      🔔 &nbsp;Hora de pararte y caminar un poco
+    </div>
+
+    <div class="card">
+      <h2>Recordatorio</h2>
+      <p style="margin-bottom:12px;">El celular vibrará cada cierto tiempo mientras el seguimiento esté activo.</p>
+      <label for="interval-input">Intervalo (minutos)</label>
+      <input id="interval-input" type="number" min="1" max="240" value="30">
+      <div class="btn-row" style="margin-top:4px;">
+        <button class="btn-primary" id="start-btn">Iniciar seguimiento</button>
+        <button class="btn-stop" id="stop-btn" hidden>Detener</button>
+      </div>
+      <div class="error" id="track-error"></div>
+    </div>
+
+    <div class="card" id="live-card" hidden>
+      <h2>En vivo</h2>
+      <div class="stat-grid">
+        <div class="stat"><span class="num" id="stat-distance">0.00</span><span class="lbl">Km recorridos</span></div>
+        <div class="stat"><span class="num" id="stat-steps">0</span><span class="lbl">Pasos</span></div>
+        <div class="stat"><span class="num" id="stat-time">00:00</span><span class="lbl">Tiempo activo</span></div>
+        <div class="stat"><span class="num" id="stat-next">--:--</span><span class="lbl">Próximo aviso</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Historial</h2>
+      <p style="margin-bottom:8px;">Tus últimas caminatas guardadas.</p>
+      <div id="history-list"><p style="color:var(--paper-dim); font-size:13px;">Aún no hay caminatas registradas.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Firebase compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Capacitor (se auto-inyecta cuando corre dentro de la app nativa; en navegador normal simplemente no existe y el código cae a las Web APIs) -->
+<script src="capacitor.js" onerror="this.remove()"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>

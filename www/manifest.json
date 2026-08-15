@@ -1,0 +1,10 @@
+{
+  "name": "Sendero",
+  "short_name": "Sendero",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#12241B",
+  "theme_color": "#12241B",
+  "orientation": "portrait",
+  "icons": []
+}
